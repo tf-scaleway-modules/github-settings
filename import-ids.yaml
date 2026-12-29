@@ -24,6 +24,7 @@ repositories:
   - terraform-scaleway-transactional-email
 rulesets_main:
   .github: 28306939
+  github-settings: 30835194
   terraform-scaleway-compute: 28306829
   terraform-scaleway-container-registry: 28306901
   terraform-scaleway-domains: 28306895
@@ -46,6 +47,7 @@ rulesets_main:
   terraform-scaleway-transactional-email: 28306835
 rulesets_release_tags:
   .github: 30832774
+  github-settings: 30835192
   terraform-scaleway-compute: 28306831
   terraform-scaleway-container-registry: 28306903
   terraform-scaleway-domains: 28306896
@@ -169,6 +171,7 @@ teams:
   triage: 21358603
 team_repositories:
   - "maintainers:.github"
+  - "maintainers:github-settings"
   - "maintainers:terraform-scaleway-compute"
   - "maintainers:terraform-scaleway-container-registry"
   - "maintainers:terraform-scaleway-domains"
@@ -190,6 +193,7 @@ team_repositories:
   - "maintainers:terraform-scaleway-storage"
   - "maintainers:terraform-scaleway-transactional-email"
   - "triage:.github"
+  - "triage:github-settings"
   - "triage:terraform-scaleway-compute"
   - "triage:terraform-scaleway-container-registry"
   - "triage:terraform-scaleway-domains"

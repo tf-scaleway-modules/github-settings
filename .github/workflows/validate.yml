@@ -1,0 +1,58 @@
+# Static checks only: no token able to change the settings ever reaches GitHub Actions.
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the tools of mise.toml
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: v2026.10.17
+          cache: false
+
+      - name: OpenTofu
+        run: |
+          set -eu
+          tofu fmt -check -recursive
+          tofu init -backend=false
+          tofu validate
+
+      - name: Terraform
+        env:
+          TF_DATA_DIR: ${{ runner.temp }}/terraform
+        run: |
+          set -eu
+          rm -f .terraform.lock.hcl
+          terraform init -backend=false
+          terraform validate
+
+      - name: TFLint
+        run: tflint
+
+      - name: Trivy
+        run: trivy fs --exit-code 1 --scanners secret,misconfig --severity MEDIUM,HIGH,CRITICAL .
+
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh

@@ -1,0 +1,14 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  pr-title:
+    name: PR title
+    permissions: {}
+    uses: tf-scaleway-modules/.github/.github/workflows/pr-title.yml@30eb36363b84fe38526535a319aae025d93112a5 # v1.0.1

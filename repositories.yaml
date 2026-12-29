@@ -1,0 +1,91 @@
+# The repositories of the organization. Everything else is identical and lives in main.tf.
+# A module starts with "terraform-scaleway-"; integration: true gives it the scaleway-sandbox environment.
+teams:
+  maintainers: "Maintainers and code owners of the TF Scaleway modules"
+  triage: "Triage issues, discussions and pull requests; first step towards maintainer"
+
+# Third-party actions allowed, on top of those of GitHub and of this organization.
+allowed_actions:
+  - jdx/mise-action@*
+  - softprops/action-gh-release@*
+
+repositories:
+  .github:
+    description: "Organization profile, community health files and shared assets of TF Scaleway Modules."
+    discussions: true
+    required_checks: [Conventional Commits, Lint workflows]
+  github-settings:
+    description: "GitHub settings of the tf-scaleway-modules organization, as OpenTofu/Terraform code."
+    topics: [github, infrastructure-as-code, opentofu, terraform]
+    required_checks: [PR title / Conventional Commits, Validate]
+  terraform-scaleway-compute:
+    description: "OpenTofu/Terraform module for Scaleway Instances: servers, volumes, snapshots, flexible IPs, security groups and placement groups."
+    topics: [infrastructure-as-code, instances, opentofu, scaleway, terraform, terraform-module, virtual-machines]
+  terraform-scaleway-container-registry:
+    description: "OpenTofu/Terraform module for Scaleway Container Registry: private namespaces and least-privilege pull/push keys stored in Secret Manager."
+    topics: [container-registry, docker, infrastructure-as-code, opentofu, scaleway, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-domains:
+    description: "OpenTofu/Terraform module for Scaleway Domains and DNS: zones, records and domain registrations."
+    topics: [dns, infrastructure-as-code, opentofu, scaleway, terraform, terraform-module]
+  terraform-scaleway-edge-services:
+    description: "OpenTofu/Terraform module for Scaleway Edge Services: CDN, managed TLS and a WAF in front of a bucket or a Load Balancer."
+    topics: [cdn, infrastructure-as-code, opentofu, scaleway, terraform, terraform-module, waf]
+    integration: true
+  terraform-scaleway-elastic-metal:
+    description: "OpenTofu/Terraform module for Scaleway Elastic Metal bare-metal servers with flexible IPs and SSH keys."
+    topics: [bare-metal, infrastructure-as-code, opentofu, scaleway, terraform, terraform-module]
+  terraform-scaleway-gen-ai:
+    description: "OpenTofu/Terraform module for Scaleway Managed Inference: model deployments, custom models and least-privilege Generative APIs access."
+    topics: [generative-ai, inference, infrastructure-as-code, llm, opentofu, scaleway, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-iam:
+    description: "OpenTofu/Terraform module for Scaleway IAM: users, applications, groups, policies and API keys."
+    topics: [iam, infrastructure-as-code, opentofu, scaleway, terraform, terraform-module]
+  terraform-scaleway-kubernetes:
+    description: "OpenTofu/Terraform module for Scaleway Kubernetes Kapsule clusters and node pools."
+    topics: [infrastructure-as-code, kapsule, kubernetes, opentofu, scaleway, terraform, terraform-module]
+  terraform-scaleway-load-balancer:
+    description: "OpenTofu/Terraform module for Scaleway Load Balancers: private by default, backends, frontends, Let's Encrypt certificates, ACLs and routes."
+    topics: [infrastructure-as-code, load-balancer, opentofu, scaleway, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-mongodb:
+    description: "OpenTofu/Terraform module for Scaleway Managed MongoDB: write-only passwords, users, snapshots and restore, private network first."
+    topics: [database, infrastructure-as-code, mongodb, opentofu, scaleway, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-network:
+    description: "OpenTofu/Terraform module for Scaleway networking: VPCs, Private Networks, Public Gateways, routes, ACLs and IPAM."
+    topics: [infrastructure-as-code, networking, opentofu, scaleway, terraform, terraform-module, vpc]
+  terraform-scaleway-observability:
+    description: "OpenTofu/Terraform module for Scaleway Cockpit: data sources, scoped tokens stored in Secret Manager and the alert manager."
+    topics: [grafana, infrastructure-as-code, monitoring, observability, opentofu, scaleway, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-opensearch:
+    description: "OpenTofu/Terraform module for Scaleway Managed OpenSearch deployments on a Private Network, public endpoint opt-in."
+    topics: [infrastructure-as-code, opensearch, opentofu, scaleway, search, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-project:
+    description: "OpenTofu/Terraform module for Scaleway projects, with an optional organization billing budget, alerts and notifications."
+    topics: [finops, infrastructure-as-code, landing-zone, opentofu, scaleway, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-rdb:
+    description: "OpenTofu/Terraform module for Scaleway Managed Databases (PostgreSQL, MySQL): instances, users, privileges, backups and read replicas, with write-only passwords."
+    topics: [database, infrastructure-as-code, mysql, opentofu, postgresql, scaleway, terraform, terraform-module]
+  terraform-scaleway-redis:
+    description: "OpenTofu/Terraform module for Scaleway Managed Database for Redis: TLS on, write-only admin password, private network or ACL-guarded public endpoint."
+    topics: [database, infrastructure-as-code, opentofu, redis, scaleway, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-secrets-and-keys:
+    description: "OpenTofu/Terraform module for Scaleway Secret Manager secrets and Key Manager encryption keys."
+    topics: [infrastructure-as-code, kms, opentofu, scaleway, secrets-management, terraform, terraform-module]
+  terraform-scaleway-serverless:
+    description: "OpenTofu/Terraform module for Scaleway Serverless Containers, Functions and Jobs: private by default, with crons, triggers and custom domains."
+    topics: [containers, functions, infrastructure-as-code, opentofu, scaleway, serverless, terraform, terraform-module]
+    integration: true
+  terraform-scaleway-storage:
+    description: "OpenTofu/Terraform module for Scaleway Object Storage buckets (policies, encryption, object lock, website) and Block Storage volumes."
+    topics: [infrastructure-as-code, object-storage, opentofu, s3, scaleway, terraform, terraform-module]
+  terraform-scaleway-transactional-email:
+    description: "OpenTofu/Terraform module for Scaleway Transactional Email: sending domain, SPF/DKIM/DMARC records, validation and a sending key."
+    topics: [email, infrastructure-as-code, opentofu, scaleway, smtp, terraform, terraform-module]
+    integration: true
